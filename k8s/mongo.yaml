@@ -13,15 +13,15 @@ spec:
       port: 27017
       targetPort: 27017
 --- 
-apiVersion: apps/v1 
-kind: StatefullSet 
+apiVersion: apps/v1
+kind: StatefulSet
 metadata:
   name: mongo-order 
   labels:
     app: my-mongo-app
 spec:
   serviceName: mongo-order
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: mongo-app
@@ -62,7 +62,7 @@ spec:
     - metadata:
         name: mongo-data
       spec:
-        storageClassName: standard
+        storageClassName: gp2
         accessModes:
           - ReadWriteOnce
         resources:
