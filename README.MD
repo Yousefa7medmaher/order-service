@@ -1,22 +1,31 @@
-# Order Service
+<p align="center"><img src="./.github/assets/header.svg" width="100%" alt="order-service. Turns a cart into an order, then follows it from pending to delivered or cancelled."/></p>
+
+<p align="center">
+  <a href="https://github.com/Yousefa7medmaher/microservices-devops-lab"><img src="./.github/assets/nav-lab.svg" height="31" alt="DevOps lab"/></a>
+  <a href="https://github.com/Yousefa7medmaher/auth-service"><img src="./.github/assets/nav-auth.svg" height="31" alt="auth-service"/></a>
+  <a href="https://github.com/Yousefa7medmaher/product-service"><img src="./.github/assets/nav-product.svg" height="31" alt="product-service"/></a>
+  <a href="https://github.com/Yousefa7medmaher/cart-service"><img src="./.github/assets/nav-cart.svg" height="31" alt="cart-service"/></a>
+  <a href="https://github.com/Yousefa7medmaher/order-service"><img src="./.github/assets/nav-order.svg" height="31" alt="order-service (you are here)"/></a>
+  <a href="https://github.com/Yousefa7medmaher/reusable-workflows"><img src="./.github/assets/nav-workflows.svg" height="31" alt="Workflows"/></a>
+</p>
 
 A microservice for managing customer orders in an e-commerce application. Converts shopping carts into orders with comprehensive tracking and management features.
 
-## Features
+## <img src="./.github/assets/icon-features.svg" width="30" align="top" alt=""/> Features
 
-- ✅ Create orders from shopping cart
-- ✅ Order tracking with unique order numbers
-- ✅ Multiple order statuses (pending, processing, shipped, delivered, cancelled)
-- ✅ Payment method support (cash, credit card, debit card, PayPal)
-- ✅ Shipping address management
-- ✅ Order history with pagination
-- ✅ Order cancellation for pending orders
-- ✅ Admin order management
-- ✅ Order statistics and analytics
-- ✅ Automatic cart clearing after order creation
-- ✅ JWT authentication integration
+- Create orders from shopping cart
+- Order tracking with unique order numbers
+- Multiple order statuses (pending, processing, shipped, delivered, cancelled)
+- Payment method support (cash, credit card, debit card, PayPal)
+- Shipping address management
+- Order history with pagination
+- Order cancellation for pending orders
+- Admin order management
+- Order statistics and analytics
+- Automatic cart clearing after order creation
+- JWT authentication integration
 
-## Tech Stack
+## <img src="./.github/assets/icon-tech.svg" width="30" align="top" alt=""/> Tech Stack
 
 - **Node.js** - Runtime environment
 - **Express.js** - Web framework
@@ -25,7 +34,7 @@ A microservice for managing customer orders in an e-commerce application. Conver
 - **Axios** - HTTP client for service communication
 - **JWT** - Authentication
 
-## Prerequisites
+## <img src="./.github/assets/icon-docs.svg" width="30" align="top" alt=""/> Prerequisites
 
 - Node.js v18+
 - MongoDB
@@ -33,7 +42,7 @@ A microservice for managing customer orders in an e-commerce application. Conver
 - Product Service running
 - Cart Service running
 
-## Installation
+## <img src="./.github/assets/icon-install.svg" width="30" align="top" alt=""/> Installation
 
 ### 1. Clone and Install Dependencies
 
@@ -49,7 +58,7 @@ Create `.env` file:
 ```env
 PORT=3004
 MONGODB_URI=mongodb://localhost:27017/order-service
-AUTH_SERVICE_URL=http://localhost:5000/api/auth
+AUTH_SERVICE_URL=http://localhost:5000
 PRODUCT_SERVICE_URL=http://localhost:3000/api/products
 CART_SERVICE_URL=http://localhost:3003/api/cart
 NODE_ENV=development
@@ -65,7 +74,7 @@ npm run dev
 npm start
 ```
 
-## API Endpoints
+## <img src="./.github/assets/icon-api.svg" width="30" align="top" alt=""/> API Endpoints
 
 ### User Endpoints
 
@@ -212,7 +221,7 @@ Authorization: Bearer <admin_token>
 }
 ```
 
-## Order Lifecycle
+## <img src="./.github/assets/icon-roadmap.svg" width="30" align="top" alt=""/> Order Lifecycle
 
 ```
 ┌─────────┐     ┌────────────┐     ┌─────────┐     ┌───────────┐
@@ -222,7 +231,7 @@ Authorization: Bearer <admin_token>
      └──────> Cancelled
 ```
 
-## Data Models
+## <img src="./.github/assets/icon-database.svg" width="30" align="top" alt=""/> Data Models
 
 ### Order Schema
 
@@ -259,7 +268,7 @@ Authorization: Bearer <admin_token>
 }
 ```
 
-## Order Number Format
+## <img src="./.github/assets/icon-docs.svg" width="30" align="top" alt=""/> Order Number Format
 
 Order numbers are automatically generated with the format: `ORD-TIMESTAMP-RANDOM`
 
@@ -269,7 +278,7 @@ Example: `ORD-12345678-123`
 - `12345678`: Last 8 digits of timestamp
 - `123`: 3-digit random number
 
-## Service Integration
+## <img src="./.github/assets/icon-architecture.svg" width="30" align="top" alt=""/> Service Integration
 
 ### Complete Order Flow
 
@@ -301,7 +310,7 @@ Example: `ORD-12345678-123`
 └────────────────┘
 ```
 
-## Error Handling
+## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Error Handling
 
 | Error | Status Code | Description |
 |-------|-------------|-------------|
@@ -313,7 +322,7 @@ Example: `ORD-12345678-123`
 | Invalid status | 400 | Invalid order status |
 | Cannot cancel | 400 | Order not in pending status |
 
-## Testing
+## <img src="./.github/assets/icon-test.svg" width="30" align="top" alt=""/> Testing
 
 ### Complete Test Scenario
 
@@ -379,7 +388,7 @@ curl -X GET http://localhost:3004/api/orders/admin/stats \
   -H "Authorization: Bearer $ADMIN_TOKEN"
 ```
 
-## Docker
+## <img src="./.github/assets/icon-docker.svg" width="30" align="top" alt=""/> Docker
 
 ### Dockerfile
 
@@ -422,7 +431,7 @@ order-service:
     - microservices-net
 ```
 
-## Project Structure
+## <img src="./.github/assets/icon-structure.svg" width="30" align="top" alt=""/> Project Structure
 
 ```
 order-service/
@@ -448,7 +457,7 @@ order-service/
 └── README.md
 ```
 
-## Best Practices
+## <img src="./.github/assets/icon-features.svg" width="30" align="top" alt=""/> Best Practices
 
 1. **Order Number Generation**: Unique order numbers are auto-generated
 2. **Cart Clearing**: Cart is automatically cleared after successful order
@@ -458,7 +467,7 @@ order-service/
 6. **Error Handling**: Comprehensive error handling with detailed logging
 7. **Pagination**: All list endpoints support pagination
 
-## Common Issues
+## <img src="./.github/assets/icon-warning.svg" width="30" align="top" alt=""/> Common Issues
 
 ### Issue: "Cart is empty"
 - Add products to cart before creating order
@@ -479,14 +488,14 @@ order-service/
 - Ensure user has permission to view the order
 - Check order exists in database
 
-## Performance Considerations
+## <img src="./.github/assets/icon-performance.svg" width="30" align="top" alt=""/> Performance Considerations
 
 - **Pagination**: Use pagination for large order lists
 - **Indexing**: Order number and userId are indexed for fast queries
 - **Async Operations**: Stock updates are non-blocking
 - **Error Recovery**: Cart clearing failure doesn't affect order creation
 
-## Health Check
+## <img src="./.github/assets/icon-test.svg" width="30" align="top" alt=""/> Health Check
 
 ```bash
 curl http://localhost:3004/health
@@ -501,7 +510,7 @@ curl http://localhost:3004/health
 }
 ```
 
-## Monitoring
+## <img src="./.github/assets/icon-overview.svg" width="30" align="top" alt=""/> Monitoring
 
 Key metrics to monitor:
 - Order creation rate
@@ -510,14 +519,14 @@ Key metrics to monitor:
 - Failed order attempts
 - Service response times
 
-## Security
+## <img src="./.github/assets/icon-security.svg" width="30" align="top" alt=""/> Security
 
 - All endpoints require JWT authentication
 - Admin endpoints require admin role
 - Users can only access their own orders
 - Sensitive operations are logged
 
-## Contributing
+## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Contributing
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -525,10 +534,10 @@ Key metrics to monitor:
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open Pull Request
 
-## License
+## <img src="./.github/assets/icon-license.svg" width="30" align="top" alt=""/> License
 
 MIT
 
-## Contact
+## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Contact
 
 For issues and questions, please open an issue in the repository.
