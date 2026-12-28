@@ -169,3 +169,7 @@ docs/.doctrees/
 
 # Uncomment below if you want to ignore pnpm-lock.yaml
 # pnpm-lock.yaml
+
+# Real Kubernetes secrets stay out of Git
+k8s/order-secret.yaml
+k8s/mongo-secret.yaml

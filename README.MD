@@ -541,3 +541,14 @@ MIT
 ## <img src="./.github/assets/icon-people.svg" width="30" align="top" alt=""/> Contact
 
 For issues and questions, please open an issue in the repository.
+
+## <img src="./.github/assets/icon-security.svg" width="30" align="top" alt=""/> Kubernetes secrets
+
+Real secrets are not stored in this repository. Create them from the templates before applying the manifests:
+
+```bash
+cp k8s/order-secret.yaml.example k8s/order-secret.yaml
+cp k8s/mongo-secret.yaml.example k8s/mongo-secret.yaml
+# fill in your values, then
+kubectl apply -f k8s/ -n micro-app
+```
