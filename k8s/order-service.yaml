@@ -31,12 +31,11 @@ spec:
           ports:
             - containerPort: 3004
 
-          env:
-            - name: MONGODB_URI
-              valueFrom:
-                secretKeyRef:
-                  name: order-secret
-                  key: MONGODB_URI
+          envFrom:
+            - secretRef:
+                name: order-secret
+            - configMapRef:
+                name: order-config
 
           resources:
             requests:

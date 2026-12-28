@@ -61,6 +61,7 @@ MONGODB_URI=mongodb://localhost:27017/order-service
 AUTH_SERVICE_URL=http://localhost:5000
 PRODUCT_SERVICE_URL=http://localhost:3000/api/products
 CART_SERVICE_URL=http://localhost:3003/api/cart
+INTERNAL_SERVICE_KEY=same_value_as_in_product_service
 NODE_ENV=development
 ```
 

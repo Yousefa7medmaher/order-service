@@ -67,7 +67,7 @@ export const createOrderFromCart = async (req, res) => {
 
     // Update product stocks (optional - fire and forget)
     cart.items.forEach(item => {
-      updateProductStock(item.productId, item.quantity, token)
+      updateProductStock(item.productId, item.quantity)
         .catch(err => console.error('Stock update failed:', err.message));
     });
 
