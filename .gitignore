@@ -109,7 +109,6 @@ $RECYCLE.BIN/
 # ==================== Docker ====================
 *.dockerignore.swp
 docker-compose.override.yml
-.dockerignore
 
 # ==================== MongoDB ====================
 data/

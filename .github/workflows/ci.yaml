@@ -1,10 +1,9 @@
-name: CI pipeline for order-service
+name: CI for order-service
 
 on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -12,32 +11,51 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  CI_job:
+  test:
     uses: Yousefa7medmaher/reusable-workflows/.github/workflows/node-ci.yml@main
     with:
-      node-version: "18"
-      fail-on-lint: false
-      run-test: false
+      node-version: "24"
 
   security:
     uses: Yousefa7medmaher/reusable-workflows/.github/workflows/security-scan.yml@main
 
-  build-and-push:
-    needs: [CI_job]
-    if: github.ref_name == 'master'
+  # Builds and scans the image every time. Pushes it to ECR only from master,
+  # and only once the AWS_ROLE_ARN variable exists (terraform prints its value).
+  image:
+    needs: [test, security]
     permissions:
       contents: read
       packages: write
       id-token: write
     uses: Yousefa7medmaher/reusable-workflows/.github/workflows/docker-build.yml@main
     with:
-      image-name: order-service
+      image-name: devops-lab/order-service
       registry: ecr
-      push: true
+      push: ${{ github.ref_name == 'master' && vars.AWS_ROLE_ARN != '' }}
+      aws-role-arn: ${{ vars.AWS_ROLE_ARN }}
       environment: production
-    secrets:
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      scan-image: true
+
+  # GitOps: CI never talks to the cluster. It writes the new tag into the infra
+  # repository, and Argo CD rolls it out.
+  deploy:
+    needs: image
+    if: github.ref_name == 'master' && github.event_name != 'pull_request' && vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: Yousefa7medmaher/microservices-infra
+          token: ${{ secrets.INFRA_REPO_TOKEN }}
+      - name: Write the new image tag
+        run: |
+          yq -i '.image.tag = strenv(GITHUB_SHA)' envs/dev/order-service.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "deploy: order-service ${GITHUB_SHA::7}" || exit 0
+          # Another service may have pushed in the meantime
+          for _ in 1 2 3; do git pull --rebase && git push && exit 0; sleep 3; done
+          exit 1
