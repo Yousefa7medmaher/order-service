@@ -1,29 +1,42 @@
 import axios from 'axios';
-import dotenv from 'dotenv';
 
-dotenv.config();
+// The customer's token cannot change stock, so these calls use the shared
+// service key (INTERNAL_SERVICE_KEY) that product-service also holds.
+const changeStock = (action, { productId, quantity }) =>
+  axios.patch(
+    `${process.env.PRODUCT_SERVICE_URL}/${encodeURIComponent(productId)}/${action}`,
+    { quantity },
+    { headers: { 'x-service-key': process.env.INTERNAL_SERVICE_KEY || '' }, timeout: 5000 }
+  );
+
+export const returnStock = async (items) => {
+  const results = await Promise.allSettled(items.map((item) => changeStock('increase-stock', item)));
+  results.forEach((result, i) => {
+    // Needs a person: log what to fix by hand
+    if (result.status === 'rejected') {
+      console.error(`STOCK_NOT_RETURNED product=${items[i].productId} quantity=${items[i].quantity}: ${result.reason.message}`);
+    }
+  });
+};
 
 /**
- * Takes the ordered quantity out of a product's stock.
- * The customer's token cannot change stock, so this call uses the shared
- * service key (INTERNAL_SERVICE_KEY) that product-service also holds.
+ * Takes every item out of stock, or none of them.
+ * The databases are separate, so there is no shared transaction. When one item
+ * fails, the ones already taken are put back (the saga pattern).
  */
-export const updateProductStock = async (productId, quantity) => {
-  try {
-    const response = await axios.patch(
-      `${process.env.PRODUCT_SERVICE_URL}/${productId}/decrease-stock`,
-      { quantity },
-      {
-        headers: { 'x-service-key': process.env.INTERNAL_SERVICE_KEY || '' }
+export const takeStock = async (items) => {
+  const taken = [];
+  for (const item of items) {
+    try {
+      await changeStock('decrease-stock', item);
+      taken.push(item);
+    } catch (error) {
+      await returnStock(taken);
+      const status = error.response?.status;
+      if (status === 409 || status === 404) {
+        throw Object.assign(new Error(`${item.productName} does not have enough stock`), { status: 409, cause: error });
       }
-    );
-    return response.data;
-  } catch (error) {
-    console.error(
-      `Failed to update stock for product ${productId}:`,
-      error.response?.status || '',
-      error.message
-    );
-    // Continue even if stock update fails
+      throw Object.assign(new Error('Product service is unavailable'), { status: 503, cause: error });
+    }
   }
 };

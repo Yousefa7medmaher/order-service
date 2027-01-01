@@ -1,21 +1,11 @@
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
 
-dotenv.config();
-
-let attempts = 0;
-const maxAttempts = 5;
-
-while (attempts < maxAttempts) {
+export const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('MongoDB connected successfully');
-    break;
-  } catch (err) {
-    attempts++;
-    console.error(`MongoDB connection attempt ${attempts} failed`);
-    await new Promise(res => setTimeout(res, 3000));
+  } catch (error) {
+    console.error('MongoDB connection error:', error);
+    process.exit(1);
   }
-}
-
-if (attempts === maxAttempts) process.exit(1);
+};

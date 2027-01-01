@@ -543,13 +543,8 @@ MIT
 
 For issues and questions, please open an issue in the repository.
 
-## <img src="./.github/assets/icon-security.svg" width="30" align="top" alt=""/> Kubernetes secrets
+## <img src="./.github/assets/icon-security.svg" width="30" align="top" alt=""/> Kubernetes
 
-Real secrets are not stored in this repository. Create them from the templates before applying the manifests:
+Real secrets are not stored in this repository. On AWS they live in Secrets Manager.
 
-```bash
-cp k8s/order-secret.yaml.example k8s/order-secret.yaml
-cp k8s/mongo-secret.yaml.example k8s/mongo-secret.yaml
-# fill in your values, then
-kubectl apply -f k8s/ -n micro-app
-```
+The service runs on Kubernetes through the Helm chart in [microservices-infra](https://github.com/Yousefa7medmaher/microservices-infra), and Argo CD applies it. After a merge, CI pushes the image and writes its tag there. The files in `k8s/` are the older, hand-written version, kept for study.

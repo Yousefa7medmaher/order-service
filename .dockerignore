@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+node_modules
+coverage
+k8s
+test
+*.md
+*.MD
+docker-compose*.y*ml
+Dockerfile
